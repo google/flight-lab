@@ -227,7 +227,7 @@ int SimConnectClient::ReserveId() {
 	std::lock_guard<std::mutex> id_lock(id_lock_);
 	// Allocate IDs monotonically so cancelled request IDs are not immediately reused.
 	// On wrap-around, skip any IDs still active in data_requests_.
-	const int range = std::numeric_limits<int>::max() - CRID_RESERVATION_START;
+	const int range = (std::numeric_limits<int>::max)() - CRID_RESERVATION_START;
 	for (int attempts = 0; attempts < range; ++attempts) {
 		if (next_id_ < CRID_RESERVATION_START || next_id_ == std::numeric_limits<int>::max()) {
 			next_id_ = CRID_RESERVATION_START;
