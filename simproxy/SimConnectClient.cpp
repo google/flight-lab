@@ -229,7 +229,7 @@ int SimConnectClient::ReserveId() {
 	// On wrap-around, skip any IDs still active in data_requests_.
 	const int range = (std::numeric_limits<int>::max)() - CRID_RESERVATION_START;
 	for (int attempts = 0; attempts < range; ++attempts) {
-		if (next_id_ < CRID_RESERVATION_START || next_id_ == std::numeric_limits<int>::max()) {
+		if (next_id_ < CRID_RESERVATION_START || next_id_ == (std::numeric_limits<int>::max)()) {
 			next_id_ = CRID_RESERVATION_START;
 		}
 		int id = next_id_++;
